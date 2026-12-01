@@ -1,34 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JuvBot - Privacy Policy</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #121217; color: #e4e4e7; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 0 20px; }
-        h1, h2 { color: #a855f7; }
-        .box { background: #1e1e26; padding: 20px; border-radius: 8px; border-left: 4px solid #a855f7; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JuvBot - Privacy Policy</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f3f7;
+    --text: #1d1b20;
+    --muted: #5e5a66;
+    --accent: #422d43;
+    --border: #ddd8e2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17141a;
+      --surface: #221d27;
+      --text: #ece8f0;
+      --muted: #a9a2b3;
+      --accent: #c9a7cc;
+      --border: #3a3341;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 6px; color: var(--accent); }
+  h2 { font-size: 1.3rem; margin: 2.4em 0 0.5em; padding-top: 0.4em; border-top: 1px solid var(--border); }
+  h3 { font-size: 1.05rem; margin: 1.6em 0 0.3em; }
+  p, li { max-width: 68ch; }
+  .meta { color: var(--muted); margin: 0 0 28px; font-size: 0.95rem; }
+  .summary { background: var(--surface); border-left: 4px solid var(--accent); padding: 14px 18px; margin: 24px 0; }
+  .summary p { margin: 0.4em 0; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .table-wrap { overflow-x: auto; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.93rem; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border: 1px solid var(--border); }
+  th { background: var(--surface); }
+  nav { background: var(--surface); padding: 14px 18px; margin: 24px 0; }
+  nav ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+  nav li { margin: 2px 0; }
+  @media (max-width: 560px) { nav ul { columns: 1; } h1 { font-size: 1.7rem; } }
+</style>
 </head>
 <body>
-    <h1>JuvBot Privacy Policy</h1>
-    <p><strong>Last Updated:</strong> November 30, 2026</p>
-    <div class="box">
-        <p>JuvBot respects user privacy and only collects and processes data strictly required to provide server moderation, audit logging, support ticket management, and community features configured by server administrators.</p>
-    </div>
+<main>
 
-    <h2>1. Data We Collect and Process</h2>
-    <ul>
-        <li><strong>Identifiers:</strong> Discord Server (Guild) IDs, User IDs, Channel IDs, Role IDs, and Message IDs.</li>
-        <li><strong>Support & Application Records:</strong> Transcripts of closed support tickets, moderator/partner application submissions, and user feedback entries.</li>
-        <li><strong>Moderation & Audit Logs:</strong> Member join/leave timestamps, kick/ban/unban/timeout records, and edited/deleted message contents sent exclusively to administrator-configured server log channels.</li>
-        <li><strong>Activity Statistics:</strong> Staff message counts, ticket participation counts, voice channel session durations, and daily server join/leave counts.</li>
-    </ul>
+<h1>JuvBot Privacy Policy</h1>
+<p class="meta">Last updated: December 1, 2026</p>
 
-    <h2>2. How We Use Data</h2>
-    <p>Collected data is used solely to operate JuvBot's server management features (ticket transcripts, moderation audit logs, auto-replies, auto-roles, and staff leaderboards). We do <strong>not</strong> sell, rent, or share user data with third parties, nor do we use message content for advertising or training AI/ML models.</p>
+<p>JuvBot (“JuvBot”, “the Bot”, “we”) is a Discord application that provides ticket management, application handling, moderation logging and community tools to Discord servers. This policy explains what data the Bot processes, why, how long it is kept, how it is protected, and how you can ask for it to be removed. By adding the Bot to a server or interacting with it, you acknowledge this policy.</p>
 
-    <h2>3. Data Retention and Removal</h2>
-    <p>Server configuration and archive records remain stored while the bot is active in the server. Server administrators or users may request deletion of stored records by removing the bot or contacting the bot developer via Discord (Owner ID: 381803793198612482).</p>
+<div class="summary">
+  <p><strong>In short:</strong></p>
+  <p>We process only what is needed to run the features that server administrators turn on.</p>
+  <p>Ticket, application and feedback transcripts are encrypted at rest and automatically deleted after 30 days.</p>
+  <p>Edited and deleted message content is shown only in the server’s private log channel and is not saved in our database.</p>
+  <p>We never sell or share data, and never use message content to train AI or machine learning models.</p>
+</div>
+
+<nav aria-label="Contents">
+  <strong>Contents</strong>
+  <ul>
+    <li><a href="#data">1. Data we process</a></li>
+    <li><a href="#intents">2. Discord permissions and intents</a></li>
+    <li><a href="#use">3. How we use data</a></li>
+    <li><a href="#retention">4. Retention</a></li>
+    <li><a href="#security">5. Storage and security</a></li>
+    <li><a href="#sharing">6. Sharing</a></li>
+    <li><a href="#rights">7. Your choices and removal requests</a></li>
+    <li><a href="#children">8. Children</a></li>
+    <li><a href="#changes">9. Changes</a></li>
+    <li><a href="#contact">10. Contact</a></li>
+  </ul>
+</nav>
+
+<h2 id="data">1. Data we process</h2>
+<p>Which of the following is processed depends on the features a server administrator enables.</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Feature</th><th>Data</th><th>Stored in our database?</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Server configuration</td>
+      <td>Server (guild) ID, channel IDs for logs and panels, role IDs for ticket staff, auto-role and tracked staff roles, premium status, ticket counter, language setting.</td>
+      <td>Yes, while the Bot is configured in the server.</td>
+    </tr>
+    <tr>
+      <td>Tickets</td>
+      <td>Ticket channel ID, creator user ID, category, language, creation time. On closing: closer user ID, closing time and a transcript of the ticket channel (timestamp, author name and message text).</td>
+      <td>Yes. Transcripts are encrypted and deleted after 30 days.</td>
+    </tr>
+    <tr>
+      <td>Partner and moderator applications</td>
+      <td>Applicant user ID, application type, status, reviewing moderator ID, application answers, application time. On closing: a transcript of the private application channel.</td>
+      <td>Yes. Answers and transcripts are encrypted and deleted after 30 days.</td>
+    </tr>
+    <tr>
+      <td>Feedback</td>
+      <td>Creator user ID, time and the feedback conversation transcript.</td>
+      <td>Yes. Encrypted and deleted after 30 days.</td>
+    </tr>
+    <tr>
+      <td>Join and leave logs</td>
+      <td>User ID, username, avatar, account creation date, join or leave time, and the server’s member count, as shown in the log embed. For removals, the Bot may check the audit log to tell a kick from a voluntary leave.</td>
+      <td>No. Posted only to the administrator-configured log channel.</td>
+    </tr>
+    <tr>
+      <td>Ban, unban, kick and timeout logs</td>
+      <td>Target user, acting moderator, reason and timeout end time, as provided by Discord and the audit log.</td>
+      <td>No. Posted only to the administrator-configured log channel.</td>
+    </tr>
+    <tr>
+      <td>Edited and deleted message logs</td>
+      <td>Author, channel, message link, and the previous and current (or deleted) message text and attachment links.</td>
+      <td>No. Posted only to the administrator-configured log channel and never written to our database.</td>
+    </tr>
+    <tr>
+      <td>Daily join and leave statistics</td>
+      <td>Aggregate daily and all-time counts of joins and leaves per server. No user identifiers.</td>
+      <td>Yes, as counters.</td>
+    </tr>
+    <tr>
+      <td>Moderator activity statistics</td>
+      <td>For roles chosen by the administrator only: user ID, counts of messages and ticket participation, and voice time. Voice session start time is held only while the person is in a voice channel. Message text is not stored for this feature.</td>
+      <td>Yes, as counters, while the feature is enabled.</td>
+    </tr>
+    <tr>
+      <td>Moderation action records</td>
+      <td>Moderator ID, target user ID, action type, reason and time, for actions taken through the Bot.</td>
+      <td>Yes.</td>
+    </tr>
+    <tr>
+      <td>Auto-reply</td>
+      <td>Trigger and response text written by the administrator. Incoming messages are compared with the triggers in memory; the text of incoming messages is not stored.</td>
+      <td>Only the administrator’s trigger and response text.</td>
+    </tr>
+    <tr>
+      <td>Score prediction events</td>
+      <td>Event settings, participating user IDs and their submitted predictions.</td>
+      <td>Yes, for the duration of the event and its records.</td>
+    </tr>
+    <tr>
+      <td>Channel lock</td>
+      <td>Channel ID and unlock time.</td>
+      <td>Yes, until the channel is unlocked.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>We do not collect email addresses, passwords, payment details, IP addresses, direct messages, or presence and activity status. We do not build profiles of users.</p>
+
+<h2 id="intents">2. Discord permissions and intents</h2>
+<h3>Server Members Intent</h3>
+<p>Used to receive member join, leave and update events, and to resolve members in the server. It powers join and leave logs, daily join and leave statistics, the auto-role feature, timeout logs, applicant lookup when reviewing applications, and role checks for moderator activity statistics. We do not store member lists.</p>
+<h3>Message Content Intent</h3>
+<p>Used only for: (a) showing moderators the previous and current text of edited messages and the text of deleted messages in the private log channel; (b) building ticket, application and feedback transcripts when those channels are closed; and (c) matching incoming messages against auto-reply triggers that the administrator has configured. Message content is not used for advertising, profiling or model training.</p>
+<h3>Presence Intent</h3>
+<p>We do not use the Presence Intent.</p>
+
+<h2 id="use">3. How we use data</h2>
+<p>Data is used only to provide the features listed above, to resolve disputes between staff and members, to keep the Bot working, and to prevent abuse of the Bot. We do not sell, rent or trade data, we do not use it for advertising, and we do not use message content to train, fine-tune or evaluate artificial intelligence or machine learning models.</p>
+
+<h2 id="retention">4. Retention</h2>
+<ul>
+  <li><strong>Transcripts</strong> of tickets, applications and feedback, and application answers, are deleted automatically 30 days after they are created or closed.</li>
+  <li><strong>Edited and deleted message content</strong> is not stored by us. It remains in the server’s log channel until the server’s staff delete it, which is controlled by the server.</li>
+  <li><strong>Configuration, counters and moderation records</strong> are kept while the Bot is configured in the server, and are deleted on request (see section 7).</li>
+  <li>Moderator activity counters can be reset by an administrator at any time with the Bot’s reset command.</li>
+</ul>
+
+<h2 id="security">5. Storage and security</h2>
+<p>Data is stored in a database on a server we control, not with any third-party analytics or advertising provider. Transcript and application content is encrypted at rest. Access is limited to the Bot’s developer. No system is perfectly secure, but we take reasonable technical measures to protect the data and will remove data that is no longer needed.</p>
+
+<h2 id="sharing">6. Sharing</h2>
+<p>We do not share personal data with third parties. Data may be disclosed only if required by law or to comply with Discord’s policies. Content that the Bot posts in a server (such as logs and transcripts) is visible to the people in that server who can see the relevant channel. That visibility is set by the server’s administrators, not by us.</p>
+
+<h2 id="rights">7. Your choices and removal requests</h2>
+<ul>
+  <li><strong>Server administrators</strong> can turn features off at any time, remove the log system with its removal command, remove the Bot from the server, and reset moderator statistics.</li>
+  <li><strong>Any user</strong> can ask us to delete stored records that relate to them, or to exclude them from logging and statistics, by contacting us as described in section 10. We will verify the request through Discord and respond within a reasonable time, usually within 30 days.</li>
+  <li>Because transcripts are deleted automatically after 30 days, most records disappear without any action.</li>
+</ul>
+
+<h2 id="children">8. Children</h2>
+<p>JuvBot is intended only for people who are allowed to use Discord under Discord’s Terms of Service. We do not knowingly collect data from anyone below the minimum age required by Discord. If you believe such data has been collected, contact us and we will delete it.</p>
+
+<h2 id="changes">9. Changes</h2>
+<p>We may update this policy when features or legal requirements change. The date at the top shows the latest revision. Continued use of the Bot after a change means you accept the updated policy.</p>
+
+<h2 id="contact">10. Contact</h2>
+<p>For questions, access or deletion requests, join the official support server at <a href="https://discord.gg/Xxk3PJvNPZ">discord.gg/Xxk3PJvNPZ</a> and open a support ticket, or contact the developer on Discord (user ID: 381803793198612482).</p>
+
+</main>
 </body>
 </html>
